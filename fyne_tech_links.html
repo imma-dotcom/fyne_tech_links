@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="fyne__Tech — AI kwa Kiswahili Tanzania. AI Safety, Kipato, Android, na zaidi.">
+<title>fyne__Tech | imma Shirima</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: "Inter", -apple-system, sans-serif;
+    background: #0a0a08;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(251,191,36,0.07) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 400px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .profile { text-align: center; margin-bottom: 28px; }
+
+  .avatar {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 14px;
+    object-fit: cover;
+    object-position: center 10%;
+    border: 3px solid #2e2e2a;
+    box-shadow: 0 0 0 2px rgba(251,191,36,0.4), 0 8px 32px rgba(0,0,0,0.6);
+  }
+
+  .brand { font-size: 22px; font-weight: 900; color: #f0efe8; letter-spacing: -0.02em; margin-bottom: 3px; }
+  .brand span { color: #fbbf24; }
+  .handle { font-size: 13px; color: #5a5a52; font-weight: 500; margin-bottom: 12px; }
+  .tagline { font-size: 14px; color: #8a8a82; line-height: 1.55; max-width: 280px; margin: 0 auto 16px; }
+
+  .niches { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; margin-bottom: 4px; }
+  .niche-pill { background: #1a1a16; border: 1px solid #2e2e2a; border-radius: 99px; padding: 4px 10px; font-size: 11px; font-weight: 600; color: #8a8a82; }
+
+  .links { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+
+  .link-btn {
+    display: flex; align-items: center; gap: 14px;
+    background: #141412; border: 1px solid #2a2a26;
+    border-radius: 14px; padding: 14px 18px;
+    text-decoration: none; color: #f0efe8;
+    transition: all .18s ease; position: relative; overflow: hidden;
+  }
+  .link-btn::before {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,0.025), transparent);
+    pointer-events: none;
+  }
+  .link-btn:hover { border-color: #3a3a36; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.3); }
+  .link-btn:active { transform: translateY(0); }
+
+  .link-primary {
+    background: linear-gradient(135deg, #1a1600, #12100a);
+    border-color: #78600a;
+    box-shadow: 0 0 0 1px rgba(251,191,36,0.12);
+  }
+  .link-primary:hover { border-color: #fbbf24; box-shadow: 0 0 0 1px rgba(251,191,36,0.4), 0 8px 24px rgba(251,191,36,0.08); }
+
+  .link-icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; overflow: hidden;
+  }
+  .link-icon svg { width: 22px; height: 22px; }
+
+  .link-text { flex: 1; }
+  .link-title { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+  .link-sub { font-size: 11px; color: #5a5a52; font-weight: 500; }
+
+  .link-arrow { font-size: 15px; color: #3a3a36; transition: all .18s; }
+  .link-btn:hover .link-arrow { color: #8a8a82; transform: translateX(2px); }
+  .link-primary .link-arrow { color: #78600a; }
+  .link-primary:hover .link-arrow { color: #fbbf24; }
+
+  .divider {
+    text-align: center; font-size: 10px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: .1em; color: #3a3a36;
+    margin: 4px 0 10px; display: flex; align-items: center; gap: 10px;
+  }
+  .divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: #1a1a16; }
+
+  .footer { text-align: center; font-size: 11px; color: #3a3a36; font-weight: 500; }
+  .footer span { color: #5a5a52; }
+
+  .tz-accent {
+    display: inline-flex; align-items: center; gap: 4px;
+    background: #1a1a16; border: 1px solid #2e2e2a;
+    border-radius: 99px; padding: 3px 10px;
+    font-size: 11px; color: #5a5a52; font-weight: 600; margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="profile">
+    <img
+      class="avatar"
+      src="data:image/jpeg;base64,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"
+      alt="imma Shirima — fyne__Tech"
+    />
+    <div class="brand">fyne<span>__</span>Tech</div>
+    <div class="handle">@imma__shirima</div>
+    <div class="tz-accent">🇹🇿 Dar es Salaam, Tanzania</div>
+    <div class="tagline">Nakufundisha AI kwa Kiswahili — bila degree, bila laptop, bila uzoefu.</div>
+    <div class="niches">
+      <span class="niche-pill">🛡️ AI Safety</span>
+      <span class="niche-pill">💰 Kipato</span>
+      <span class="niche-pill">📱 Android</span>
+      <span class="niche-pill">🤖 AI Tools</span>
+    </div>
+  </div>
+
+  <div class="links">
+
+    <!-- PRIMARY: Shop -->
+    <a href="https://fynetech-web-store.web.app" class="link-btn link-primary" target="_blank" rel="noopener">
+      <div class="link-icon" style="background:#1a1600;">
+        <svg viewBox="0 0 24 24" fill="#fbbf24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3.01 6H21M16 10a4 4 0 01-8 0"/>
+          <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M3 6h18M16 10a4 4 0 01-8 0" stroke="#fbbf24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title" style="color:#fbbf24;">fyne__Tech Shop</div>
+        <div class="link-sub">Vifaa vya creator — simu, mic, taa & zaidi</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <!--
+    WHATSAPP CHANNEL — commented out, uncomment when ready
+    <a href="WEKA_LINK_LA_WHATSAPP_CHANNEL_HAPA" class="link-btn" target="_blank" rel="noopener">
+      <div class="link-icon" style="background:#052e16;">
+        <svg viewBox="0 0 24 24" fill="#25D366" xmlns="http://www.w3.org/2000/svg">
+          <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">WhatsApp Channel</div>
+        <div class="link-sub">AI tips kila siku kwa Kiswahili — bure</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+    -->
+
+    <div class="divider">Follow me on</div>
+
+    <!-- Instagram -->
+    <a href="https://instagram.com/imma__shirima" class="link-btn" target="_blank" rel="noopener">
+      <div class="link-icon" style="background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">Instagram</div>
+        <div class="link-sub">@imma__shirima</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <!-- TikTok -->
+    <a href="https://tiktok.com/@imma__shirima" class="link-btn" target="_blank" rel="noopener">
+      <div class="link-icon" style="background:#010101; border:1px solid #2a2a26; position:relative; overflow:visible;">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z" fill="white"/>
+          <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.32 6.32 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.19 8.19 0 004.79 1.53V6.75a4.85 4.85 0 01-1.02-.06z" fill="#25F4EE" opacity="0.5" transform="translate(-0.5, 0.5)"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">TikTok</div>
+        <div class="link-sub">@imma__shirima</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <!-- Facebook -->
+    <a href="https://www.facebook.com/share/196fCMh6tC/" class="link-btn" target="_blank" rel="noopener">
+      <div class="link-icon" style="background:#1877F2;">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">Facebook</div>
+        <div class="link-sub">imma__shirima</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+
+    <!--
+    YOUTUBE — uncomment when channel is ready
+    <a href="WEKA_LINK_LA_YOUTUBE_HAPA" class="link-btn" target="_blank" rel="noopener">
+      <div class="link-icon" style="background:#FF0000;">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+          <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+      </div>
+      <div class="link-text">
+        <div class="link-title">YouTube</div>
+        <div class="link-sub"imma Shirima | fyne__Tech</div>
+      </div>
+      <div class="link-arrow">→</div>
+    </a>
+    -->
+
+  </div>
+
+  <div class="footer">
+    Made with <span>AI + code</span> · fyne__Tech © 2026
+  </div>
+
+</div>
+</body>
+</html>
